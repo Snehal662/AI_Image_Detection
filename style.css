@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0d0d0d;
+  color: #fff;
+  overflow: hidden;
+}
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, #111 0%, #000 100%);
+  z-index: -1;
+  overflow: hidden;
+}
+.background::before, .background::after {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  background: url("c:\Users\LENOVO\Downloads\TIG_background_nobar.jpg") repeat;
+  background-size: 300px 300px;
+  opacity: 0.15;
+  animation: move 60s linear infinite;
+}
+.background::after {
+  animation-direction: reverse;
+  opacity: 0.1;
+}
+@keyframes move {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-500px, -500px); }
+}
+.container {
+  text-align: center;
+  padding: 40px;
+}
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #00ffcc;
+  text-shadow: 0 0 20px #00ffcc;
+}
+.upload-box {
+  border: 2px dashed #00ffcc;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px auto;
+  width: 300px;
+  cursor: pointer;
+  background: rgba(0, 255, 204, 0.05);
+  transition: 0.3s;
+}
+.upload-box:hover {
+  background: rgba(0, 255, 204, 0.15);
+}
+.upload-box img {
+  max-width: 100%;
+  margin-top: 10px;
+  border-radius: 15px;
+}
+.buttons {
+  margin: 20px;
+}
+.buttons button {
+  background: #00ffcc;
+  border: none;
+  padding: 12px 20px;
+  margin: 5px;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.buttons button:hover {
+  background: #00cc99;
+  transform: scale(1.05);
+}
+#cameraFeed {
+  margin-top: 20px;
+  border-radius: 15px;
+  border: 2px solid #00ffcc;
+  width: 400px;
+  max-width: 90%;
+}

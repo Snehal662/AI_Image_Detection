@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background"></div>
+  <div class="container">
+    <h1 class="title">🤖AI Image Detection</h1>
+    <div class="upload-box">
+      <input type="file" id="fileInput" accept="image/*" onchange="previewImage(event)">
+      <img id="preview" src="" alt="Preview" style="display:none;">
+    </div>
+    <p class="note">Upload an Image</p>
+    <div class="buttons">
+      <button onclick="startCamera()">📷 Live Camera</button>
+      <button onclick="stopCamera()">❌ Stop Camera</button>
+    </div>
+    <video id="cameraFeed" autoplay playsinline></video>
+  </div>
+  <script>
+    function previewImage(event) {
+      const img = document.getElementById("preview");
+      img.src = URL.createObjectURL(event.target.files[0]);
+      img.style.display = "block";
+    }
+    function startCamera() {
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          document.getElementById("cameraFeed").srcObject = stream;
+        })
+        .catch(err => alert("Camera access denied!"));
+    }
+    function stopCamera() {
+      const video = document.getElementById("cameraFeed");
+      const stream = video.srcObject;
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+      }
+    } 
+  </script>
+</body>
+</html>
